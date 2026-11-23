@@ -125,6 +125,33 @@
                             </div>
                         </div>
 
+                        {{-- Pertemuan 13: notifikasi database + tandai semua dibaca --}}
+                        <hr class="my-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="mb-0 fw-bold">
+                                Notifikasi
+                                @if (($unreadCount ?? 0) > 0)
+                                    <span class="badge bg-danger">{{ $unreadCount }}</span>
+                                @endif
+                            </h6>
+                            @if (($unreadCount ?? 0) > 0)
+                                <form action="{{ route('notifikasi.baca') }}" method="POST" class="m-0">
+                                    @csrf
+                                    <button class="btn btn-sm btn-outline-primary">Tandai semua dibaca</button>
+                                </form>
+                            @endif
+                        </div>
+                        <ul class="list-group">
+                            @forelse (($notifikasi ?? collect()) as $n)
+                                <li class="list-group-item d-flex justify-content-between align-items-start {{ $n->read_at ? '' : 'fw-semibold bg-light' }}">
+                                    <span><i class="fa-solid fa-bell me-2 text-warning"></i>{{ $n->data['pesan'] ?? 'Notifikasi' }}</span>
+                                    <small class="text-muted">{{ $n->created_at->diffForHumans() }}</small>
+                                </li>
+                            @empty
+                                <li class="list-group-item text-muted">Belum ada notifikasi.</li>
+                            @endforelse
+                        </ul>
+
                         <div class="mt-4 text-end">
                             <form action="{{ route('logout') }}" method="POST" class="d-inline">
                                 @csrf

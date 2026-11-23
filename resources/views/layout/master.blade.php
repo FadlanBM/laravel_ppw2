@@ -41,6 +41,17 @@
                 </div>
                 <div class="navbar-nav ms-auto align-items-center">
                     @auth
+                        @php($__unread = Auth::user()->unreadNotifications()->count())
+                        @if (Auth::user()->isAdmin())
+                            <a class="nav-link position-relative me-2" href="{{ route('dashboard') }}" title="Notifikasi">
+                                <i class="fa-solid fa-bell fs-5"></i>
+                                @if ($__unread > 0)
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                        {{ $__unread }}
+                                    </span>
+                                @endif
+                            </a>
+                        @endif
                         <span class="navbar-text text-white me-3">
                             <i class="fa-solid fa-user-circle me-1"></i> {{ Auth::user()->name }}
                             @if(Auth::user()->level === 'admin')

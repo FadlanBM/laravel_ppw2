@@ -46,6 +46,17 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        // Pertemuan 13: akun admin penerima notifikasi "pengguna baru"
+        User::firstOrCreate(
+            ['email' => 'admin@gubug.test'],
+            [
+                'name' => 'Admin Aplikasi',
+                'password' => Hash::make('password123'),
+                'level' => 'admin',
+                'email_verified_at' => now(),
+            ]
+        );
+
         $this->call([
             BukuSeeder::class,
             BooksGallerySeeder::class,

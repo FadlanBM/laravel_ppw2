@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password', 'level'])]
+#[Fillable(['name', 'email', 'password', 'level', 'google_id', 'avatar', 'email_verified_at'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -36,5 +36,13 @@ class User extends Authenticatable
     public function isAdmin(): bool
     {
         return $this->level === 'admin';
+    }
+
+    /**
+     * Apakah akun ini terhubung dengan Google (SSO)?
+     */
+    public function isGoogleUser(): bool
+    {
+        return ! empty($this->google_id);
     }
 }
