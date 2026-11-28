@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI'),
+        // Tugas praktikum 2: batasi domain email yang boleh login.
+        'allowed_hd' => env('GOOGLE_ALLOWED_HD'),
+    ],
+
 ];

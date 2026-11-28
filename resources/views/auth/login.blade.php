@@ -55,6 +55,25 @@
                             </button>
                         </form>
 
+                        @if (session('error'))
+                            <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+                                {{ session('error') }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        @endif
+
+                        <div class="d-flex align-items-center my-3">
+                            <hr class="flex-grow-1">
+                            <span class="px-2 text-muted small">atau</span>
+                            <hr class="flex-grow-1">
+                        </div>
+
+                        <a href="{{ route('google.redirect') }}"
+                           class="btn btn-outline-dark w-100 d-flex align-items-center justify-content-center gap-2 py-2">
+                            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" alt="Google">
+                            Login dengan Google
+                        </a>
+
                         <div class="text-center mt-4">
                             <span class="text-muted small">Belum punya akun?</span>
                             <a href="{{ route('register') }}" class="small text-decoration-none fw-semibold">Daftar sekarang</a>
