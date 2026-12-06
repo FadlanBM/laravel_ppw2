@@ -52,9 +52,9 @@
                     {{-- Cover Buku & Pratinjau --}}
                     <div class="mb-4">
                         <label for="cover" class="form-label fw-semibold">Cover Buku</label>
-                        @if ($buku->cover)
+                        @if ($buku->cover || $buku->foto)
                             <div class="mb-2">
-                                <img src="{{ asset('storage/' . $buku->cover) }}" alt="{{ $buku->judul }}" class="img-thumbnail rounded shadow-sm" style="max-height: 140px;">
+                                <img src="{{ asset('storage/' . ($buku->cover ?: $buku->foto)) }}" alt="{{ $buku->judul }}" class="img-thumbnail rounded shadow-sm" style="max-height: 140px;">
                                 <div class="form-text text-muted">Cover saat ini</div>
                             </div>
                         @endif

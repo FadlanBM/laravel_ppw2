@@ -29,6 +29,9 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
+            if (Auth::user()->level === 'user') {
+                return redirect()->route('books.catalog');
+            }
 
             return redirect()->intended('dashboard');
         }

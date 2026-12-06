@@ -15,7 +15,7 @@ class AuthFeatureTest extends TestCase
     {
         $response = $this->get('/about');
         $response->assertStatus(200);
-        $response->assertSee('Tentang Aplikasi Job Portal');
+        $response->assertSee('Tentang Aplikasi books');
     }
 
     public function test_login_page_renders(): void
@@ -64,6 +64,7 @@ class AuthFeatureTest extends TestCase
             'name' => 'HR Admin - PT Teknologi',
             'email' => 'admin@jobportal.com',
             'password' => Hash::make('password123'),
+            'level' => 'admin',
         ]);
 
         $response = $this->post('/login', [
@@ -78,6 +79,18 @@ class AuthFeatureTest extends TestCase
         $dashResponse->assertStatus(200);
         $dashResponse->assertSee('logged in!');
         $dashResponse->assertSee('HR Admin - PT Teknologi');
+    }
+
+    public function test_regular_user_is_redirected_to_book_catalog_after_login(): void
+    {
+        $user = User::factory()->create(['level' => 'user']);
+
+        $this->withSession(['url.intended' => '/dashboard'])->post('/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ])->assertRedirect('/list-buku');
+
+        $this->assertAuthenticatedAs($user);
     }
 
     public function test_guest_is_redirected_from_dashboard(): void

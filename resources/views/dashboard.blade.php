@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Job Portal</title>
+    <title>Dashboard - books</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -12,7 +12,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm mb-4">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ route('dashboard') }}">
-                <i class="fa-solid fa-briefcase me-2"></i>Job Portal Dashboard
+                <i class="fa-solid fa-briefcase me-2"></i>books Dashboard
             </a>
             <div class="d-flex align-items-center">
                 <span class="navbar-text text-white me-3">

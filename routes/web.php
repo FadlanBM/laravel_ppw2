@@ -1,11 +1,11 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BooksCatalogController;
 use App\Http\Controllers\BukuController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\GoogleController;
-use App\Http\Controllers\MencobaController;
-use App\Http\Controllers\PostController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,15 +14,10 @@ Route::get('/', function () {
     return redirect()->route('dashboard');
 });
 
-Route::get('/gallery', [\App\Http\Controllers\GalleryController::class, 'index'])->name('gallery.index');
-Route::resource('gallery', \App\Http\Controllers\GalleryController::class)->except(['index', 'show'])->middleware(['auth', 'admin']);
-Route::post('/books/{buku}/cover', [\App\Http\Controllers\BooksCatalogController::class, 'cover'])->middleware(['auth', 'admin'])->name('books.cover');
-Route::get('/list-buku', [\App\Http\Controllers\BooksCatalogController::class, 'index'])->name('books.catalog');
-Route::get('/detail-buku/{title}', [\App\Http\Controllers\BooksCatalogController::class, 'show'])->name('galeri.buku');
-
-// Pertemuan 5: Controller & Migration
-Route::get('/coba', [MencobaController::class, 'boomesport']);
-Route::resource('/post', PostController::class);
+Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index');
+Route::resource('gallery', GalleryController::class)->except(['index', 'show'])->middleware(['auth', 'admin']);
+Route::get('/list-buku', [BooksCatalogController::class, 'index'])->name('books.catalog');
+Route::get('/detail-buku/{title}', [BooksCatalogController::class, 'show'])->name('galeri.buku');
 
 // Pertemuan 1: Route dan View Sederhana
 Route::get('/about', function () {

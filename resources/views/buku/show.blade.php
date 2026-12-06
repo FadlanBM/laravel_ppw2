@@ -25,8 +25,8 @@
             <div class="card-body p-4">
                 <div class="row g-4 align-items-center">
                     <div class="col-md-4 text-center">
-                        @if ($buku->cover)
-                            <img src="{{ asset('storage/' . $buku->cover) }}" alt="{{ $buku->judul }}" class="img-fluid rounded shadow-sm" style="max-height: 320px; object-fit: cover;">
+                        @if ($buku->cover || $buku->foto)
+                            <img src="{{ asset('storage/' . ($buku->cover ?: $buku->foto)) }}" alt="{{ $buku->judul }}" class="img-fluid rounded shadow-sm" style="max-height: 320px; object-fit: cover;">
                         @else
                             <div class="bg-secondary-subtle border rounded d-flex flex-column justify-content-center align-items-center text-muted shadow-sm mx-auto p-4" style="height: 280px; max-width: 220px;">
                                 <i class="fa-solid fa-image fa-3x mb-2 text-secondary"></i>

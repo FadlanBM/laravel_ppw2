@@ -2,8 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Models\BookPhoto;
 use App\Models\Buku;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class BooksGalleryTest extends TestCase
@@ -12,43 +16,34 @@ class BooksGalleryTest extends TestCase
 
     public function test_gallery_upload_replace_delete_and_book_relation(): void
     {
-        \Illuminate\Support\Facades\Storage::fake('public');
-        $admin = \App\Models\User::factory()->create(['level' => 'admin']);
+        Storage::fake('public');
+        $admin = User::factory()->create(['level' => 'admin']);
         $book = Buku::create(['judul' => 'Galeri Buku', 'penulis' => 'Fadlan', 'harga' => 50000, 'tgl_terbit' => '2026-01-01']);
-        $file = fn () => \Illuminate\Http\UploadedFile::fake()->createWithContent('foto.png', file_get_contents(base_path('tests/Fixtures/logo.png')));
+        $file = fn () => UploadedFile::fake()->createWithContent('foto.png', file_get_contents(base_path('tests/Fixtures/logo.png')));
         $this->actingAs($admin)->post('/gallery', ['buku_id' => $book->id, 'title' => 'Foto Buku', 'description' => 'Sampul depan', 'picture' => $file()])->assertRedirect('/gallery');
-        $photo = \App\Models\BookPhoto::firstOrFail();
+        $photo = BookPhoto::firstOrFail();
         $original = $photo->picture;
         $this->assertSame($book->id, $photo->buku_id);
-        \Illuminate\Support\Facades\Storage::disk('public')->assertExists($original);
+        Storage::disk('public')->assertExists($original);
         $this->get('/detail-buku/'.$book->buku_seo)->assertSee('Foto Buku');
         $this->put('/gallery/'.$photo->id, ['buku_id' => $book->id, 'title' => 'Foto Baru', 'description' => 'Sampul baru', 'picture' => $file()])->assertRedirect('/gallery');
         $photo->refresh();
-        \Illuminate\Support\Facades\Storage::disk('public')->assertMissing($original);
-        \Illuminate\Support\Facades\Storage::disk('public')->assertExists($photo->picture);
+        Storage::disk('public')->assertMissing($original);
+        Storage::disk('public')->assertExists($photo->picture);
         $this->delete('/gallery/'.$photo->id)->assertRedirect('/gallery');
-        \Illuminate\Support\Facades\Storage::disk('public')->assertMissing($photo->picture);
+        Storage::disk('public')->assertMissing($photo->picture);
         $this->assertDatabaseMissing('book_photos', ['id' => $photo->id]);
     }
 
-    public function test_cover_upload_validation_and_gallery_authorization(): void
+    public function test_gallery_validation_and_authorization(): void
     {
-        \Illuminate\Support\Facades\Storage::fake('public');
         $book = Buku::create(['judul' => 'Cover', 'penulis' => 'Fadlan', 'harga' => 10000, 'tgl_terbit' => '2026-01-01']);
         $this->post('/gallery', [])->assertRedirect('/login');
-        $user = \App\Models\User::factory()->create(['level' => 'user']);
+        $user = User::factory()->create(['level' => 'user']);
         $this->actingAs($user)->post('/gallery', [])->assertForbidden();
-        $this->post('/books/'.$book->id.'/cover', [])->assertForbidden();
-        $admin = \App\Models\User::factory()->create(['level' => 'admin']);
+        $admin = User::factory()->create(['level' => 'admin']);
         $this->actingAs($admin)->post('/gallery', [])->assertSessionHasErrors(['buku_id', 'title', 'description', 'picture']);
-        $this->post('/gallery', ['buku_id' => $book->id, 'title' => 'Invalid', 'description' => 'File bukan gambar', 'picture' => \Illuminate\Http\UploadedFile::fake()->create('test.pdf', 5)])->assertSessionHasErrors('picture');
-        $file = fn () => \Illuminate\Http\UploadedFile::fake()->createWithContent('cover.png', file_get_contents(base_path('tests/Fixtures/logo.png')));
-        $this->post('/books/'.$book->id.'/cover', ['foto' => $file()])->assertRedirect();
-        $old = $book->fresh()->foto;
-        \Illuminate\Support\Facades\Storage::disk('public')->assertExists($old);
-        $this->post('/books/'.$book->id.'/cover', ['foto' => $file()])->assertRedirect();
-        \Illuminate\Support\Facades\Storage::disk('public')->assertMissing($old);
-        \Illuminate\Support\Facades\Storage::disk('public')->assertExists($book->fresh()->foto);
+        $this->post('/gallery', ['buku_id' => $book->id, 'title' => 'Invalid', 'description' => 'File bukan gambar', 'picture' => UploadedFile::fake()->create('test.pdf', 5)])->assertSessionHasErrors('picture');
     }
 
     public function test_books_get_unique_seo_slugs_and_public_detail(): void

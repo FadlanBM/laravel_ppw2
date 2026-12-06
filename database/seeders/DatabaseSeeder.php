@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
             ['email' => 'fadlan@mail.ugm.ac.id'],
             [
                 'name' => 'Fadlan Buwono Mukti',
-                'password' => Hash::make('password123'),
+                'password' => Hash::make('343'),
                 'level' => 'admin',
                 'email_verified_at' => now(),
             ]

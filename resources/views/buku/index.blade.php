@@ -62,8 +62,8 @@
                             <td class="text-center">{{ ++$no }}</td>
                             <td class="text-center">
                                 <a href="{{ route('buku.show', $buku->id) }}" title="Lihat detail {{ $buku->judul }}">
-                                    @if ($buku->cover)
-                                        <img src="{{ asset('storage/' . $buku->cover) }}" alt="{{ $buku->judul }}" class="img-thumbnail rounded shadow-sm" style="width: 50px; height: 65px; object-fit: cover;">
+                                    @if ($buku->cover || $buku->foto)
+                                        <img src="{{ asset('storage/' . ($buku->cover ?: $buku->foto)) }}" alt="{{ $buku->judul }}" class="img-thumbnail rounded shadow-sm" style="width: 50px; height: 65px; object-fit: cover;">
                                     @else
                                         <span class="badge bg-secondary">No Cover</span>
                                     @endif
